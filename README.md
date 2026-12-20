@@ -1,4 +1,4 @@
-# -Mean-Variance-and-Cross-Correlation
+
 # EXPT.NO.5	SIMULATION OF MEAN AND VARIANCE USING SCILAB
 # AIM:
 To write a program for mean, variance and cross correlation in SCILAB and verify the output.
@@ -27,79 +27,59 @@ To write a program for mean, variance and cross correlation in SCILAB and verify
 
 # PROGRAM:
 ```
-clear;
-clc; 
-clear;
-function X=f(x);
-z=4*(1-x)^3;
-X=x*z;
-endfunction;
+function X=f(x)
+    z=4*(1-x)^2;  
+    X=x*z;
+endfunction
 a=0;
 b=1;
-
-EX=intg(a,b,f);
-function Y=c(y);
-z=4*(1-y)^3;
-Y=y*z;
-endfunction;
-EY=intg(a,b,c);
-disp("i)Mean of X =",EX); 
-disp(" Mean of Y =",EY);
-
-
-
-//Variance
-function X=g(x);
-z=4*(1-x)^3;
-X=x^2*z;
-endfunction; 
-a=0;
-b=1;
-EX2=intg(a,b,g); 
-function Y=h(y);
-z=4*(1-y)^3;
-Y=y^2*z;
-endfunction;
+EX=intg(a,b,f);  
+function Y=c(y)
+    z=4*(1-y)^2; 
+    Y=y*z;
+endfunction
+EY=intg(a,b,c);  
+disp(EX,"i) Mean of X =");
+disp(EY,"Mean of Y =");
+function X=g(x)
+    z=4*(1-x)^2;  
+    X=x^2*z;
+endfunction
+EX2=intg(a,b,g);
+function Y=h(y)
+    z=4*(1-y)^2;  
+    Y=y^2*z;
+endfunction
 EY2=intg(a,b,h);
-vX2=EX2-(EX)^2;
-vY2=EY2-(EY)^2;
-disp("ii)Variance of X",vX2); 
-disp(" Variance of Y",vY2);
-
-//Cross Correlation
-
-x= input("type in the reference sequence="); 
-y= input("type in the second sequence="); 
+vX2=EX2-(EX)^2; 
+vY2=EY2-(EY)^2; 
+disp(vX2,"ii) Variance of X =");
+disp(vY2,"Variance of Y =");
+x=input("Type in the reference sequence = ");
+y=input("Type in the second sequence = ");
 n1=max(size(y))-1;
 n2=max(size(x))-1;
 r=corr(x,y,n1);
-plot2d3('gnn',r);
+plot2d3(r);
+xtitle("Cross Correlation","Lag","Correlation");
+
 ```
-# CALCULATION
+# CALCULATION:
+<img width="1461" height="1600" alt="2597e4c0-3822-49bc-a4d9-e83d73ccbae0" src="https://github.com/user-attachments/assets/8d35f05d-bed0-4135-89be-a96739c4023d" />
 
-<img width="2736" height="2943" alt="IMG_20261207_155558_edit_568192165461737 jpg" src="https://github.com/user-attachments/assets/753218b8-d56f-4b02-a41d-794af29f7a87" />
+<img width="1080" height="1557" alt="e62d12c4-0f04-4c47-81c4-6c38f29e1d07" src="https://github.com/user-attachments/assets/bac9146d-572e-46c0-8717-bb627a3a7dba" />
+<img width="1080" height="1550" alt="d5595ead-2ade-4a83-9c6a-c0ae98715d66" src="https://github.com/user-attachments/assets/9562f2c3-aaa0-412f-91b8-2470fe29b527" />
+<img width="1080" height="1427" alt="53a90242-423e-4108-86a4-760f804d4baa" src="https://github.com/user-attachments/assets/e71f6c0c-0462-487f-bef7-dfe52cbc5a10" />
+<img width="1080" height="1582" alt="793ef1e9-322b-44df-af2c-e29ab12ec9c6" src="https://github.com/user-attachments/assets/0cac7e98-384c-44bf-8890-7aeb8fdfb919" />
 
-<img width="2143" height="3543" alt="IMG_20261207_155627_edit_568209581609130 jpg" src="https://github.com/user-attachments/assets/45dc7678-e1d2-4932-88d2-e55f0a260d08" />
-
-<img width="2072" height="3503" alt="IMG_20261207_155637_edit_568226861939336 jpg" src="https://github.com/user-attachments/assets/e640e519-9df4-45e3-b2b4-86ee8facf708" />
-
-<img width="1885" height="3577" alt="IMG_20261207_155648_edit_568237530729959 jpg" src="https://github.com/user-attachments/assets/de955598-953f-43a0-8cf5-c807c775b230" />
-
-<img width="1890" height="3428" alt="IMG_20261207_155656_edit_568249544754437 jpg" src="https://github.com/user-attachments/assets/775930bc-1f43-4d9f-829c-fc0cef2fba1b" />
-
-
-
-<img width="1997" height="3305" alt="IMG_20261207_155915_edit_568321327218488 jpg" src="https://github.com/user-attachments/assets/6e4bcd78-c907-4dd7-bf7d-b519d86dd0e6" />
 
 
 
 
 # OUTPUT
 
- 
-<img width="408" height="313" alt="output mean,var" src="https://github.com/user-attachments/assets/d587350d-b757-4886-849a-241b66dcfdcf" />
-<img width="1365" height="767" alt="output cross-corr" src="https://github.com/user-attachments/assets/0a8f7dae-f836-4245-9745-0756a0bc2977" />
-
+ <img width="755" height="717" alt="image" src="https://github.com/user-attachments/assets/8813bd56-0d2c-4e5f-a534-1879f4c1700b" />
+<img width="1030" height="560" alt="image" src="https://github.com/user-attachments/assets/a202b400-18ec-4cab-a330-b50924d3461d" />
 
 
 
